@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#03070a">
+  <meta name="description" content="A luna moth takes flight in a moonlit forest. A 30-second shader film rendered in real time with WebGL 2, with an original stereo score.">
+  <title>After Rain</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./screen.css">
+  <link rel="modulepreload" href="./render.js">
+  <script type="module" src="./player.js"></script>
+</head>
+<body>
+  <main id="screen" aria-label="After Rain, a real-time shader film">
+    <canvas aria-label="A bead of water falls from a fern. A pale green luna moth stirs, fans out her wings and lifts off through a moonlit canopy."></canvas>
+    <div id="status" role="status">Preparing shaders…</div>
+    <header>
+      <h1>After Rain</h1>
+      <a href="https://github.com/gokayfem/after-rain/tree/main/shaders" target="_blank" rel="noopener noreferrer" title="View GLSL on GitHub">
+        <svg viewBox="0 0 24 24"><path d="M7 7 2 12l5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>
+        Shader source
+      </a>
+    </header>
+    <div id="controls" role="group" aria-label="Playback" hidden>
+      <button id="play" aria-label="Play" title="Play (Space)">
+        <svg viewBox="0 0 24 24"><path class="play" d="M6 3.5 21 12 6 20.5Z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/><path class="replay" d="M3 4v6h6M3 10a9 9 0 1 1 1.9 8"/></svg>
+      </button>
+      <span id="clock">0:00</span>
+      <input aria-label="Seek" id="seek" type="range" min="0" max="30" step="0.001" value="0">
+      <span class="duration">0:30</span>
+      <button id="sound" aria-label="Mute" title="Mute (M)">
+        <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="audible" d="M16 8.5a5.1 5.1 0 0 1 0 7M19 5.5a9.5 9.5 0 0 1 0 13"/><path class="muted" d="m16 9 6 6m-6 0 6-6"/></svg>
+      </button>
+      <button id="full" aria-label="Enter fullscreen" title="Enter fullscreen (F)" hidden>
+        <svg viewBox="0 0 24 24"><path class="expand" d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/><path class="shrink" d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg>
+      </button>
+    </div>
+    <audio preload="auto"></audio>
+    <noscript>Enable JavaScript to render After Rain.</noscript>
+  </main>
+</body>
+</html>

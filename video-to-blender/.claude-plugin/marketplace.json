@@ -1,0 +1,23 @@
+{
+  "name": "video-to-blender",
+  "description": "Turn videos, images or ideas into procedural Blender node systems with coding agents",
+  "owner": {
+    "name": "gokayfem",
+    "url": "https://github.com/gokayfem"
+  },
+  "plugins": [
+    {
+      "name": "video-to-blender",
+      "source": "./",
+      "description": "Editable Geometry/Shader/compositor node systems built from Python, from a reference or from scratch, with a tested node-group library",
+      "category": "development",
+      "tags": [
+        "blender",
+        "geometry-nodes",
+        "shader-nodes",
+        "procedural",
+        "bpy"
+      ]
+    }
+  ]
+}

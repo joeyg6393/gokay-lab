@@ -1,0 +1,184 @@
+:root {
+  color-scheme: dark;
+  --air: #f1fbf8;
+  --dew: #c9f6da;
+  --edge: clamp(18px, 3.7vw, 72px);
+  --inset: clamp(12px, 3vh, 40px);
+  font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #03070a;
+  color: var(--air);
+}
+* { box-sizing: border-box; }
+body,h1 { margin:0; }
+[hidden] { display: none !important; }
+main {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #03070a;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+canvas {
+  display: block;
+  width: min(100vw, 177.777778vh);
+  width: min(100vw, 177.777778dvh);
+  aspect-ratio: 16/9;
+  height: auto;
+  touch-action: manipulation;
+}
+main.ready { cursor: pointer; }
+#status,noscript {
+  position:absolute;
+  text-align:center;
+  max-width: min(400px, 78%);
+  color: #bad4ce;
+  letter-spacing: .02em;
+  line-height: 1.6;
+}
+header,#controls {
+  position:absolute;
+  left:0;
+  right:0;
+  padding-left: max(var(--edge), env(safe-area-inset-left));
+  padding-right: max(var(--edge), env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  text-shadow: 0 1px 5px #0009;
+  transition: opacity .25s;
+}
+header {
+  top: 0;
+  padding-top: max(var(--inset), env(safe-area-inset-top));
+  padding-bottom: 4rem;
+  justify-content: space-between;
+  background: linear-gradient(#02060999, transparent);
+  pointer-events:none;
+}
+h1 {
+  font: normal clamp(26px, 2.4vw, 42px)/1.1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.045em;
+}
+a,button {
+  display: inline-flex;
+  align-items: center;
+  justify-content:center;
+  text-decoration:none;
+  color:inherit;
+  transition: color .18s, background .18s;
+  cursor: pointer;
+  min-height:44px;
+  touch-action:manipulation;
+}
+a {
+  pointer-events:auto;
+  font-size:13px;
+  gap:8px;
+  color:#deeee9;
+}
+a:hover,button:hover { color:var(--dew); }
+svg {
+  width:23px;
+  height:23px;
+  stroke:currentColor;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+  stroke-width:1.65;
+  fill:none;
+}
+a svg { width:19px; }
+#controls {
+  bottom: 0;
+  padding-top: 5rem;
+  padding-bottom: max(var(--inset), env(safe-area-inset-bottom));
+  gap: clamp(8px,1.3vw,24px);
+  background: linear-gradient(transparent, #010407ac);
+  cursor:default;
+  font-variant-numeric:tabular-nums;
+  font-size:13px;
+  text-shadow: 0 1px 4px #0009;
+  pointer-events:none;
+}
+#controls > :is(input,button) { pointer-events:auto; }
+button {
+  margin:0;
+  width:44px;
+  border:0;
+  background:none;
+  padding:0;
+  border-radius:50%;
+}
+button:hover { background: #e7fff212; }
+#play {
+  border: 1px solid #e8fff790;
+  width:48px;
+  height:48px;
+  background:#101d2270;
+  flex-shrink:0;
+}
+#play:hover { background:#d0fff924; }
+#play .play,#play .pause { fill:currentColor; stroke:none; }
+#play svg { width:21px; }
+#full { margin-right:-10px; }
+#controls button+button { margin-left: -10px; }
+#clock,.duration { min-width: 2.2em; text-align:center; }
+.duration { color:#d1ddd8; }
+#seek {
+  --pct:0%;
+  min-width:0;
+  flex:1;
+  cursor:pointer;
+  appearance:none;
+  -webkit-appearance:none;
+  margin:0;
+  height:44px;
+  background: linear-gradient(90deg,var(--dew) var(--pct),#e6faf352 var(--pct)) center / 100% 2px no-repeat;
+  touch-action:none;
+}
+#seek::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  background:var(--dew);
+  border-radius:50%;
+  width:10px;
+  height:10px;
+}
+#seek::-moz-range-thumb {
+  background:var(--dew);
+  border-radius:50%;
+  border:none;
+  width:10px;
+  height:10px;
+}
+:focus-visible { outline:2px solid var(--dew); outline-offset:4px; }
+.pause,.replay,.shrink,.muted,
+.running .play,.ended .play,.silent .audible,.maximized .expand { display:none; }
+.running .pause,.ended .replay,.silent .muted,.maximized .shrink { display:inline; }
+main.quiet { cursor:none; }
+.quiet header,.quiet #controls { opacity:0; }
+main.quiet header a,main.quiet #controls > :is(input,button) { pointer-events:none; }
+@media(max-width:560px),(max-height:450px) {
+  #play { width:44px; height:44px; }
+  #controls { font-size:12px; gap:7px; padding-top:2rem; }
+  header { padding-bottom:2rem; }
+  a { font-size:12px; }
+  #controls button+button { margin-left:-9px; }
+}
+@media(max-width:350px) { .duration { display:none; } }
+@media(prefers-reduced-motion:reduce) { header,#controls { transition:none; } }
+/* Align the interface to the film gate on widescreen displays. */
+:root {
+  --bar: max(0px, 50dvh - 28.125vw);
+  --side: max(0px, 50vw - 88.888889dvh);
+}
+header,#controls {
+  left:var(--side);
+  right:var(--side);
+}
+header { top:var(--bar); }
+#controls { bottom:var(--bar); }
+@media (max-aspect-ratio: 3/2) {
+  header { top:max(0px, var(--bar) - 90px); padding-bottom:0; }
+  #controls { bottom:max(0px, var(--bar) - 90px); padding-top:0; }
+}

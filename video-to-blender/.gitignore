@@ -1,0 +1,6 @@
+out/
+**/reference/source/
+__pycache__/
+*.blend1
+build/
+evals/results/

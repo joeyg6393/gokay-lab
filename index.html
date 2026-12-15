@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gokay-lab</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;background:#070b10;color:#e6edf3;font:16px/1.5 system-ui,sans-serif}
+  main{max-width:1200px;margin:0 auto;padding:32px 20px 60px}
+  h1{margin:0 0 6px;font-weight:600}
+  .note{color:#9fb0c0;margin:0 0 28px}
+  h2{margin:36px 0 14px;font-weight:600;border-bottom:1px solid #1d2a36;padding-bottom:6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+  .card{background:#0e1620;border:1px solid #1d2a36;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .card img.prev{width:100%;aspect-ratio:16/9;object-fit:cover;background:#05080c;display:block}
+  .ph{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0b2233,#10293a);color:#7fa3bd;font-size:18px}
+  .body{padding:14px 16px 16px}
+  h3{margin:0 0 6px;font-size:19px}
+  p{margin:0 0 10px}
+  .lic{font-size:13px;color:#9fb0c0}
+  ul.links{list-style:none;padding:0;margin:8px 0 0}
+  ul.links li{margin:3px 0}
+  a{color:#6cc0ff}
+  .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:#05080c}
+  .thumbs img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+</style>
+</head>
+<body>
+<main>
+  <h1>gokay-lab</h1>
+  <p class="note">Private study copy of six gokayfem projects. Serve this folder over http (run <code>./serve.sh</code>) and open this page. Projects without a license are all rights reserved by gokayfem and not cleared for public reuse. See <a href="README.md">README.md</a>.</p>
+
+  <h2>Browser demos</h2>
+  <div class="grid">
+    <div class="card">
+      <a href="submerged-temple-loop/index.html"><img class="prev" src="submerged-temple-loop/scenery.webp" alt="Submerged Temple scenery"></a>
+      <div class="body">
+        <h3><a href="submerged-temple-loop/index.html">Submerged Temple Loop</a></h3>
+        <p>One-minute procedural underwater temple film drawn live by a WebGL shader, with fish circling a sunken temple.</p>
+        <ul class="links"><li><a href="submerged-temple-loop/live.frag">Shader source</a></li><li><a href="https://github.com/gokayfem/submerged-temple-loop">Source repo</a></li></ul>
+        <p class="lic">License: none detected by GitHub (includes shader-skills MIT text).</p>
+      </div>
+    </div>
+    <div class="card">
+      <a href="after-rain/index.html"><img class="prev" src="previews/after-rain.jpg" alt="After Rain preview" onerror="this.parentNode.outerHTML='<div class=&quot;ph&quot;>After Rain</div>'"></a>
+      <div class="body">
+        <h3><a href="after-rain/index.html">After Rain</a></h3>
+        <p>A luna moth takes flight in a moonlit forest. A 30-second real-time WebGL 2 short film with procedural geometry and an original stereo score.</p>
+        <ul class="links"><li><a href="after-rain/index.html?autoplay=1">Open and start muted</a></li><li><a href="after-rain/README.md">README</a> · <a href="after-rain/shaders/">Shaders</a></li><li><a href="https://github.com/gokayfem/after-rain">Source repo</a></li></ul>
+        <p class="lic">License: none (all rights reserved).</p>
+      </div>
+    </div>
+    <div class="card">
+      <a href="cloud-palace-dragon/index.html"><img class="prev" src="previews/cloud-palace-dragon.jpg" alt="Cloud Palace Dragon preview" onerror="this.parentNode.outerHTML='<div class=&quot;ph&quot;>Cloud Palace Dragon</div>'"></a>
+      <div class="body">
+        <h3><a href="cloud-palace-dragon/index.html">Cloud Palace Dragon</a></h3>
+        <p>A 53-bone articulated dragon flying, banking, landing and launching over a celestial cloud city, all in one procedural GLSL ES 3.00 shader.</p>
+        <ul class="links"><li><a href="cloud-palace-dragon/README.md">README</a> · <a href="cloud-palace-dragon/celestial_cloud_city.glsl">Shader source</a></li><li><a href="https://github.com/gokayfem/cloud-palace-dragon">Source repo</a></li></ul>
+        <p class="lic">License: none (all rights reserved).</p>
+      </div>
+    </div>
+    <div class="card">
+      <a href="anyvfx/examples/01-salt-flat-beam/compare.html"><img class="prev" src="anyvfx/docs/media/strip.jpg" alt="AnyVFX clips, reference above and shader below"></a>
+      <div class="body">
+        <h3>AnyVFX</h3>
+        <p>Effect clips rebuilt as single-pass Shadertoy-style shaders by an AI agent. Each compare page plays the reference GIF beside the live shader.</p>
+        <ul class="links">
+          <li><a href="anyvfx/examples/01-salt-flat-beam/compare.html">Salt-flat beam</a></li>
+          <li><a href="anyvfx/examples/02-vortex-bay/compare.html">Vortex bay</a></li>
+          <li><a href="anyvfx/examples/03-forest-geysers/compare.html">Forest geysers</a></li>
+          <li><a href="anyvfx/examples/04-foundry-waveform/compare.html">Foundry waveform</a></li>
+          <li><a href="anyvfx/README.md">README</a> · <a href="anyvfx/SKILL.md">Skill</a> · <a href="https://github.com/gokayfem/anyvfx">Source repo</a></li>
+        </ul>
+        <p class="lic">License: MIT.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Blender agent skills</h2>
+  <div class="grid">
+    <div class="card">
+      <a href="video-to-blender/README.md"><img class="prev" src="video-to-blender/gallery/storybook/render.jpg" alt="Storybook Street render"></a>
+      <div class="body">
+        <h3><a href="video-to-blender/README.md">Video to Blender</a></h3>
+        <p>Turns a reference video, image or idea into an editable procedural Blender node system, with a tested node-group library.</p>
+        <div class="thumbs">
+          <a href="video-to-blender/gallery/parametric_house.png"><img src="video-to-blender/gallery/thumb_parametric_house.jpg" alt="Parametric house"></a>
+          <a href="video-to-blender/gallery/growth_sim.png"><img src="video-to-blender/gallery/thumb_growth_sim.jpg" alt="Growth sim"></a>
+          <a href="video-to-blender/gallery/curve_fence.png"><img src="video-to-blender/gallery/thumb_curve_fence.jpg" alt="Curve fence"></a>
+          <a href="video-to-blender/gallery/surface_scatter.png"><img src="video-to-blender/gallery/thumb_surface_scatter.jpg" alt="Surface scatter"></a>
+          <a href="video-to-blender/gallery/wind_bunting.png"><img src="video-to-blender/gallery/thumb_wind_bunting.jpg" alt="Wind bunting"></a>
+          <a href="video-to-blender/gallery/storybook/blender.jpg"><img src="video-to-blender/gallery/storybook/blender.jpg" alt="Storybook Street in Blender"></a>
+        </div>
+        <ul class="links"><li><a href="video-to-blender/README.md">README</a> · <a href="https://github.com/gokayfem/video-to-blender">Source repo</a></li></ul>
+        <p class="lic">License: MIT.</p>
+      </div>
+    </div>
+    <div class="card">
+      <a href="video-to-physics/README.md"><img class="prev" src="video-to-physics/gallery/hero.jpg" alt="Video 2 Physics hero"></a>
+      <div class="body">
+        <h3><a href="video-to-physics/README.md">Video to Physics</a></h3>
+        <p>Turns a reference video, image or idea into a verified physics reconstruction in Blender: measures the clip and replaces wrong motion with solved physics.</p>
+        <div class="thumbs">
+          <a href="video-to-physics/gallery/cases.jpg"><img src="video-to-physics/gallery/cases.jpg" alt="Five cases"></a>
+          <a href="video-to-physics/gallery/thumb_ruler-buckling.jpg"><img src="video-to-physics/gallery/thumb_ruler-buckling.jpg" alt="Ruler buckling"></a>
+          <a href="video-to-physics/gallery/thumb_spring-pendulum.jpg"><img src="video-to-physics/gallery/thumb_spring-pendulum.jpg" alt="Spring pendulum"></a>
+          <a href="video-to-physics/gallery/thumb_brass-pendulum.jpg"><img src="video-to-physics/gallery/thumb_brass-pendulum.jpg" alt="Brass pendulum"></a>
+          <a href="video-to-physics/gallery/thumb_torsion-disc.jpg"><img src="video-to-physics/gallery/thumb_torsion-disc.jpg" alt="Torsion disc"></a>
+          <a href="video-to-physics/gallery/thumb_vortex-shedding.jpg"><img src="video-to-physics/gallery/thumb_vortex-shedding.jpg" alt="Vortex shedding"></a>
+        </div>
+        <ul class="links"><li><a href="video-to-physics/README.md">README</a> · <a href="video-to-physics/examples/README.md">Examples</a> · <a href="https://github.com/gokayfem/video-to-physics">Source repo</a></li></ul>
+        <p class="lic">License: MIT.</p>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
